@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birarda Extérieur — Création d'espaces de vie en résine & granulat de marbre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --resin: #F6F4EF;
+    --resin-2: #EDEAE2;
+    --ink: #211F2B;
+    --ink-soft: #56526A;
+    --stone: #CFC7B8;
+    --blue: #2C4BE0;
+    --violet: #6C3FB5;
+    --deep: #1B1830;
+    --radius: 22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--resin);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  section{padding:110px 0;}
+  @media (max-width:720px){ section{padding:70px 0;} }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,244,239,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(33,31,43,0.08);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:1160px;margin:0 auto;
+    position:relative;
+  }
+  .logo{
+    font-weight:700;font-size:1.25rem;
+    background:linear-gradient(100deg,var(--blue),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav-links{display:flex;gap:34px;font-size:0.95rem;font-weight:500;}
+  .nav-links a{opacity:0.75;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta-mobile{display:none;}
+  .nav-cta{
+    padding:10px 20px;border-radius:100px;
+    background:var(--ink);color:var(--resin)!important;
+    font-size:0.9rem;font-weight:600;
+    transition:transform .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);}
+  .burger{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink);}
+  @media (max-width:780px){
+    .nav-cta{display:none;}
+    .burger{display:block;}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;gap:0;background:var(--resin);
+      border-bottom:1px solid rgba(33,31,43,0.08);
+      box-shadow:0 16px 24px -18px rgba(33,31,43,0.25);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:16px 28px;border-top:1px solid rgba(33,31,43,0.06);opacity:1;}
+    .nav-cta-mobile{
+      display:block;font-weight:700;
+      background:linear-gradient(100deg,var(--blue),var(--violet));
+      -webkit-background-clip:text;background-clip:text;color:transparent!important;
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;
+    align-items:center;padding-top:80px;padding-bottom:90px;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr;padding-top:50px;} }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,4.6vw,3.6rem);
+    font-weight:700;line-height:1.08;margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--blue),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{font-size:1.08rem;color:var(--ink-soft);max-width:480px;margin-bottom:34px;}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary, .btn-ghost{
+    padding:14px 26px;border-radius:100px;font-weight:600;font-size:0.95rem;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(44,75,224,0.28);}
+  .btn-ghost{border:1.5px solid rgba(33,31,43,0.18);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* Terrazzo signature visual */
+  .terrazzo{
+    position:relative;aspect-ratio:1/1;border-radius:32px;
+    background:
+      radial-gradient(circle at 20% 30%, #ffffff 0 5px, transparent 6px),
+      radial-gradient(circle at 65% 20%, var(--violet) 0 7px, transparent 8px),
+      radial-gradient(circle at 40% 55%, var(--blue) 0 9px, transparent 10px),
+      radial-gradient(circle at 80% 60%, #ffffff 0 4px, transparent 5px),
+      radial-gradient(circle at 15% 75%, var(--blue) 0 5px, transparent 6px),
+      radial-gradient(circle at 55% 80%, var(--violet) 0 4px, transparent 5px),
+      radial-gradient(circle at 88% 15%, var(--blue) 0 3px, transparent 4px),
+      radial-gradient(circle at 30% 12%, var(--violet) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 45%, #ffffff 0 6px, transparent 7px),
+      radial-gradient(circle at 10% 50%, var(--violet) 0 5px, transparent 6px),
+      linear-gradient(155deg,#E9E5DC,#F8F6F1 55%,#EDE9E0);
+    background-size:220% 220%;
+    box-shadow:0 30px 60px -20px rgba(33,31,43,0.28), inset 0 0 0 1px rgba(255,255,255,0.6);
+    animation:drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{background-position:0% 0%;}
+    100%{background-position:12% 8%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .terrazzo{animation:none;}
+  }
+  .terrazzo::after{
+    content:"Résine + granulat de marbre";
+    position:absolute;bottom:22px;left:22px;right:22px;
+    font-family:'Space Grotesk',sans-serif;font-size:0.85rem;font-weight:600;
+    color:var(--ink);background:rgba(255,255,255,0.72);
+    padding:10px 14px;border-radius:12px;backdrop-filter:blur(4px);
+    width:fit-content;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;}
+
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step;
+  }
+  @media (max-width:920px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+  .step{
+    background:#fff;border-radius:var(--radius);padding:30px 24px;
+    border:1px solid rgba(33,31,43,0.06);
+    position:relative;
+  }
+  .step-num{
+    font-family:'Space Grotesk',sans-serif;font-size:0.85rem;font-weight:700;
+    color:var(--blue);margin-bottom:16px;
+  }
+  .step h3{font-size:1.4rem;font-weight:700;margin-bottom:10px;}
+  .step p{font-size:0.85rem;color:var(--ink-soft);}
+
+  /* ---------- ADVANTAGES ---------- */
+  .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:920px){ .adv-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .adv-grid{grid-template-columns:1fr;} }
+
+  /* Domaines d'application */
+  .use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:860px){ .use-grid{grid-template-columns:1fr;} }
+  .use-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(33,31,43,0.06);}
+  .use-visual{aspect-ratio:16/10;position:relative;}
+  .use-visual::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,0.9) 0 5px, transparent 6px),
+      radial-gradient(circle at 60% 20%, var(--violet) 0 4px, transparent 5px),
+      radial-gradient(circle at 40% 55%, var(--blue) 0 5px, transparent 6px),
+      radial-gradient(circle at 80% 60%, rgba(255,255,255,0.9) 0 3px, transparent 4px),
+      radial-gradient(circle at 15% 75%, var(--blue) 0 4px, transparent 5px),
+      radial-gradient(circle at 70% 80%, var(--violet) 0 3px, transparent 4px);
+  }
+  .use-1 .use-visual{background:linear-gradient(155deg,#E9E5DC,#F8F6F1);}
+  .use-2 .use-visual{background:linear-gradient(155deg,#EDE9E0,#E3E6F5);}
+  .use-3 .use-visual{background:linear-gradient(155deg,#DDE7EF,#F1F4EF);}
+  .use-body{padding:22px 24px 26px;}
+  .use-body h3{font-size:1.3rem;font-weight:700;margin-bottom:8px;}
+  .use-body p{font-size:0.85rem;color:var(--ink-soft);}
+  .adv-card{padding:26px 6px;}
+  .adv-icon{
+    width:44px;height:44px;border-radius:12px;margin-bottom:16px;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+  }
+  .adv-card h3{font-size:1.35rem;font-weight:700;margin-bottom:8px;}
+  .adv-card p{font-size:0.85rem;color:var(--ink-soft);}
+
+  .alt{background:var(--resin-2);}
+
+  /* ---------- SWATCHES / REALISATIONS ---------- */
+  .swatch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  @media (max-width:560px){ .swatch-grid{grid-template-columns:1fr;} }
+  .swatch{
+    aspect-ratio:4/3;border-radius:18px;position:relative;overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .swatch span{
+    position:absolute;bottom:14px;left:14px;
+    font-size:0.85rem;font-weight:600;color:var(--ink);
+    background:rgba(255,255,255,0.75);padding:6px 12px;border-radius:8px;
+  }
+  .sw1{background:
+    radial-gradient(circle at 15% 20%, #E0714A 0 9px, transparent 10px),
+    radial-gradient(circle at 40% 15%, #D8C9A3 0 6px, transparent 7px),
+    radial-gradient(circle at 65% 30%, #7A2E22 0 8px, transparent 9px),
+    radial-gradient(circle at 85% 15%, #E0714A 0 5px, transparent 6px),
+    radial-gradient(circle at 25% 55%, #B23A2E 0 7px, transparent 8px),
+    radial-gradient(circle at 55% 60%, #D8C9A3 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 55%, #7A2E22 0 6px, transparent 7px),
+    radial-gradient(circle at 15% 85%, #E0714A 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 88%, #B23A2E 0 8px, transparent 9px),
+    radial-gradient(circle at 85% 82%, #D8C9A3 0 5px, transparent 6px),
+    linear-gradient(160deg,#C9502F,#B23A2E);}
+  .sw1 span{background:rgba(255,255,255,0.85);}
+  .sw2{background:
+    radial-gradient(circle at 15% 20%, #EDEDED 0 8px, transparent 9px),
+    radial-gradient(circle at 40% 15%, #8C8C8C 0 6px, transparent 7px),
+    radial-gradient(circle at 65% 30%, #2E2E2E 0 7px, transparent 8px),
+    radial-gradient(circle at 85% 15%, #D9D9D9 0 5px, transparent 6px),
+    radial-gradient(circle at 25% 55%, #4A4A4A 0 7px, transparent 8px),
+    radial-gradient(circle at 55% 60%, #EDEDED 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 55%, #8C8C8C 0 6px, transparent 7px),
+    radial-gradient(circle at 15% 85%, #2E2E2E 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 88%, #D9D9D9 0 8px, transparent 9px),
+    radial-gradient(circle at 85% 82%, #4A4A4A 0 5px, transparent 6px),
+    linear-gradient(160deg,#6E6E6E,#5A5A5A);}
+  .sw2 span{background:rgba(255,255,255,0.85);}
+  .sw3{background:
+    radial-gradient(circle at 15% 20%, #E8B4A0 0 8px, transparent 9px),
+    radial-gradient(circle at 40% 15%, #F3E9DD 0 6px, transparent 7px),
+    radial-gradient(circle at 65% 30%, #B8896F 0 7px, transparent 8px),
+    radial-gradient(circle at 85% 15%, #D97B5E 0 5px, transparent 6px),
+    radial-gradient(circle at 25% 55%, #F3E9DD 0 7px, transparent 8px),
+    radial-gradient(circle at 55% 60%, #E8B4A0 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 55%, #B8896F 0 6px, transparent 7px),
+    radial-gradient(circle at 15% 85%, #D97B5E 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 88%, #F3E9DD 0 8px, transparent 9px),
+    radial-gradient(circle at 85% 82%, #E8B4A0 0 5px, transparent 6px),
+    linear-gradient(160deg,#EDDFD1,#F3E9DD);}
+  .sw4{background:
+    radial-gradient(circle at 15% 20%, #C9C9C9 0 7px, transparent 8px),
+    radial-gradient(circle at 40% 15%, #1C1C1C 0 8px, transparent 9px),
+    radial-gradient(circle at 65% 30%, #EDEDED 0 5px, transparent 6px),
+    radial-gradient(circle at 85% 15%, #4A4A4A 0 6px, transparent 7px),
+    radial-gradient(circle at 25% 55%, #1C1C1C 0 7px, transparent 8px),
+    radial-gradient(circle at 55% 60%, #C9C9C9 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 55%, #EDEDED 0 6px, transparent 7px),
+    radial-gradient(circle at 15% 85%, #4A4A4A 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 88%, #1C1C1C 0 8px, transparent 9px),
+    radial-gradient(circle at 85% 82%, #C9C9C9 0 5px, transparent 6px),
+    linear-gradient(160deg,#2A2A2A,#1C1C1C);}
+  .sw4 span{background:rgba(255,255,255,0.85);}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
+  @media (max-width:900px){ .about{grid-template-columns:1fr;} }
+  .about-visual{
+    aspect-ratio:1/1.05;border-radius:28px;
+    background:linear-gradient(155deg,var(--deep),#332C55);
+    position:relative;overflow:hidden;
+  }
+  .about-visual::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(108,63,181,0.55), transparent 55%),
+      radial-gradient(circle at 75% 70%, rgba(44,75,224,0.55), transparent 55%);
+  }
+  .about p{color:var(--ink-soft);margin-bottom:16px;font-size:1rem;}
+  .stat-row{display:flex;gap:36px;margin-top:30px;}
+  .stat b{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;display:block;
+    background:linear-gradient(100deg,var(--blue),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat span{font-size:0.85rem;color:var(--ink-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info-item{display:flex;gap:14px;margin-bottom:22px;}
+  .dot{
+    width:38px;height:38px;flex:none;border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+  }
+  .contact-info-item h3{font-size:1.05rem;font-weight:700;margin-bottom:4px;}
+  .contact-info-item p{font-size:0.86rem;color:var(--ink-soft);}
+
+  form{background:#fff;border-radius:var(--radius);padding:34px;border:1px solid rgba(33,31,43,0.06);}
+  .field{margin-bottom:18px;}
+  label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:7px;}
+  input,textarea{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1.5px solid rgba(33,31,43,0.14);font-family:inherit;font-size:0.95rem;
+    background:var(--resin);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent;}
+  textarea{resize:vertical;min-height:110px;}
+  .submit-btn{
+    width:100%;border:none;cursor:pointer;
+    padding:14px;border-radius:100px;font-weight:600;font-size:0.95rem;
+    background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;
+  }
+  .form-note{font-size:0.8rem;color:var(--ink-soft);margin-top:12px;text-align:center;}
+  #addressSuggestions{
+    position:absolute;left:0;right:0;top:100%;z-index:20;
+    background:#fff;border:1.5px solid rgba(33,31,43,0.14);border-top:none;
+    border-radius:0 0 10px 10px;overflow:hidden;display:none;
+  }
+  #addressSuggestions div{
+    padding:10px 14px;font-size:0.88rem;cursor:pointer;border-top:1px solid rgba(33,31,43,0.06);
+  }
+  #addressSuggestions div:hover{background:var(--resin-2);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--deep);color:#EDEAF5;padding:50px 0 26px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:34px;}
+  footer .logo{font-size:1.15rem;}
+  footer p.tag{color:#B7AFD1;font-size:0.9rem;margin-top:8px;max-width:280px;}
+  .footer-links{display:flex;gap:30px;font-size:0.9rem;}
+  .footer-links a{color:#CFC8E8;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;
+    font-size:0.8rem;color:#8F87AC;
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">Birarda Extérieur</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#applications">Applications</a>
+      <a href="#procede">Le procédé</a>
+      <a href="#avantages">Avantages</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact" class="nav-cta-mobile">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Demander un devis</a>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<div id="top" class="wrap hero">
+  <div>
+    <div class="eyebrow">Birarda Extérieur — Création d'espaces de vie</div>
+    <h1>Un sol où la résine <em>épouse chaque éclat de marbre</em></h1>
+    <p>Birarda Extérieur conçoit des sols en tapis de pierre, posés sur mesure pour durer et sublimer vos espaces de vie.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn-primary">Demander un devis gratuit</a>
+      <a href="#procede" class="btn-ghost">Voir le procédé</a>
+    </div>
+  </div>
+  <div class="terrazzo"></div>
+</div>
+
+<section id="applications" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Domaines d'application</div>
+      <h2>Un revêtement adapté à chaque espace</h2>
+      <p>Le granulat de marbre s'utilise aussi bien en intérieur qu'en extérieur, avec un rendu drainant et antidérapant.</p>
+    </div>
+    <div class="use-grid">
+      <div class="use-card use-1">
+        <div class="use-visual"></div>
+        <div class="use-body">
+          <h3>Terrasse en résine</h3>
+          <p>Un revêtement décoratif et drainant, avec un large choix de nuances pour une terrasse à votre goût.</p>
+        </div>
+      </div>
+      <div class="use-card use-2">
+        <div class="use-visual"></div>
+        <div class="use-body">
+          <h3>Allées & moquette de pierre</h3>
+          <p>Une alternative au béton pour vos allées de jardin : très résistante et qui laisse le sol sec après la pluie.</p>
+        </div>
+      </div>
+      <div class="use-card use-3">
+        <div class="use-visual"></div>
+        <div class="use-body">
+          <h3>Plage de piscine</h3>
+          <p>Doux au pied et antidérapant même mouillé, un sol perméable pensé pour les abords de piscine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="procede">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Le procédé</div>
+      <h2>De la dalle brute au sol fini, en quatre étapes</h2>
+      <p>Chaque chantier suit un protocole précis pour garantir un rendu homogène et une tenue dans le temps.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Préparation du support</h3>
+        <p>Nettoyage haute pression, colmatage des fissures et ragréage pour obtenir une surface plane et saine.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Primaire d'accrochage</h3>
+        <p>Une couche de primaire assure l'adhérence de la résine sur le support, une fois celui-ci bien sec.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Mélange résine et granulat</h3>
+        <p>La résine est mélangée directement avec le granulat de marbre, puis nivelée à la taloche.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Finition</h3>
+        <p>Un joint de dilatation est ajouté sur les grandes surfaces, puis le sol sèche à l'air libre.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;background:#fff;border-radius:var(--radius);padding:32px;border:1px solid rgba(33,31,43,0.06);">
+      <h3 style="font-size:1.15rem;margin-bottom:12px;">Et à l'intérieur ?</h3>
+      <p style="font-size:0.95rem;color:var(--ink-soft);">Le tapis de pierre se pose aussi très bien en intérieur. Dans ce cas, une couche de bouche-pores est appliquée en finition : elle referme la surface pour un rendu plus lisse, agréable au toucher et facile d'entretien.</p>
+    </div>
+  </div>
+</section>
+
+<section id="avantages" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pourquoi ce revêtement</div>
+      <h2>Un sol pensé pour durer</h2>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Sans joint</h3>
+        <p>Une surface continue, facile à nettoyer et sans recoin où la saleté s'accumule.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Personnalisable</h3>
+        <p>Chaque teinte de marbre et de résine se compose sur mesure selon vos envies.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Perméable & drainant</h3>
+        <p>Laisse l'eau de pluie s'infiltrer : la surface reste sèche et sans flaque après une averse.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Résistant</h3>
+        <p>Tient aux chocs, aux intempéries et aux passages intensifs, intérieur comme extérieur.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Entretien simple</h3>
+        <p>Un coup de serpillière suffit : aucun produit spécifique n'est nécessaire.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"></div>
+        <h3>Antidérapant</h3>
+        <p>Une surface douce et sûre au pied, même mouillée, idéale en bord de piscine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Réalisations</div>
+      <h2>Quelques teintes possibles</h2>
+      <p>Birarda Extérieur travaille avec un granulat de marbre roulé, aussi appelé tapis de pierre ou moquette de pierre. Les coloris se mélangent pour créer des nuances sur mesure — voici un aperçu de l'esprit de trois d'entre elles.</p>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch sw1"><span>Terracotta</span></div>
+      <div class="swatch sw2"><span>Gris mixte</span></div>
+      <div class="swatch sw3"><span>Rose & crème</span></div>
+      <div class="swatch sw4"><span>Anthracite</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:0.85rem;color:var(--ink-soft);">Rendus indicatifs — à remplacer ici par vos propres photos de chantiers dès que possible.</p>
+
+    <div style="margin-top:56px;background:#fff;border-radius:var(--radius);padding:32px;border:1px solid rgba(33,31,43,0.06);">
+      <h3 style="font-size:1.15rem;margin-bottom:12px;">Le tapis de pierre, c'est quoi ?</h3>
+      <p style="font-size:0.95rem;color:var(--ink-soft);">Un granulat de marbre roulé, calibré entre 2 et 4 ou 4 et 8 mm, lié par une résine polyuréthane bicomposant qui absorbe les petites déformations du support. Le résultat : un revêtement sans raccord, agréable au toucher et personnalisable dans une large palette de coloris.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apropos" class="alt">
+  <div class="wrap about">
+    <div class="about-visual"></div>
+    <div>
+      <div class="eyebrow">À propos</div>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;margin-bottom:18px;">Birarda Extérieur, une nouvelle entreprise portée par l'envie de bien faire</h2>
+      <p>Manuel depuis toujours, j'ai développé un vrai goût pour le travail bien fait et l'envie d'entreprendre. C'est cette passion qui m'a conduit à créer Birarda Extérieur.</p>
+      <p>Spécialisée dans la création d'espaces de vie en tapis de pierre, l'entreprise applique la même exigence à chaque projet, du premier au dernier mètre carré.</p>
+      <div class="stat-row">
+        <div class="stat"><b>100%</b><span>fait main</span></div>
+        <div class="stat"><b>100%</b><span>sur mesure</span></div>
+        <div class="stat"><b>1 ⁄ 1</b><span>suivi personnalisé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;margin-bottom:18px;">Discutons de votre projet</h2>
+      <p style="color:var(--ink-soft);margin-bottom:30px;">Décrivez-nous votre surface et vos envies, nous revenons vers vous avec un devis.</p>
+
+      <div class="contact-info-item">
+        <div class="dot"></div>
+        <div><h3>Téléphone</h3><p>076 311 04 96</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="dot"></div>
+        <div><h3>Email</h3><p>birarda.exterieur@gmail.com</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="dot"></div>
+        <div><h3>Zone d'intervention</h3><p>Suisse romande</p></div>
+      </div>
+    </div>
+
+    <form id="contactForm">
+      <div class="field">
+        <label for="name">Nom</label>
+        <input id="name" name="Nom" type="text" placeholder="Votre nom" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="Email" type="email" placeholder="vous@exemple.fr" required>
+      </div>
+      <div class="field" style="position:relative;">
+        <label for="address">Adresse du chantier</label>
+        <input id="address" name="Adresse" type="text" placeholder="Rue, numéro, ville" autocomplete="off" required>
+        <div id="addressSuggestions"></div>
+        <a href="#" id="mapsLink" style="display:inline-block;margin-top:8px;font-size:0.85rem;font-weight:600;color:var(--blue);">📍 Vérifier sur Google Maps</a>
+      </div>
+      <div class="field">
+        <label for="message">Votre projet</label>
+        <textarea id="message" name="Message" placeholder="Surface à traiter, délai, teinte souhaitée..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Envoyer la demande</button>
+      <p class="form-note" id="formStatus">Les messages sont envoyés directement par email — aucune inscription nécessaire.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="logo">Birarda Extérieur</a>
+        <p class="tag">Création d'espaces de vie en résine et granulat de marbre.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#procede">Le procédé</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Birarda Extérieur. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    burgerBtn.textContent = isOpen ? '✕' : '☰';
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burgerBtn.textContent = '☰';
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+<script>
+  var mapsLink = document.getElementById('mapsLink');
+  var addressInput = document.getElementById('address');
+  if(mapsLink && addressInput){
+    mapsLink.addEventListener('click', function(e){
+      e.preventDefault();
+      var val = addressInput.value.trim();
+      if(!val){
+        addressInput.focus();
+        return;
+      }
+      var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(val);
+      window.open(url, '_blank');
+    });
+  }
+
+  var suggestBox = document.getElementById('addressSuggestions');
+  var debounceTimer;
+  if(addressInput && suggestBox){
+    addressInput.addEventListener('input', function(){
+      clearTimeout(debounceTimer);
+      var query = addressInput.value.trim();
+      if(query.length < 3){
+        suggestBox.style.display = 'none';
+        suggestBox.innerHTML = '';
+        return;
+      }
+      debounceTimer = setTimeout(function(){
+        fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=0&limit=5&countrycodes=ch&q=' + encodeURIComponent(query))
+          .then(function(res){ return res.json(); })
+          .then(function(results){
+            suggestBox.innerHTML = '';
+            if(!results.length){
+              suggestBox.style.display = 'none';
+              return;
+            }
+            results.forEach(function(place){
+              var item = document.createElement('div');
+              item.textContent = place.display_name;
+              item.addEventListener('click', function(){
+                addressInput.value = place.display_name;
+                suggestBox.style.display = 'none';
+                suggestBox.innerHTML = '';
+              });
+              suggestBox.appendChild(item);
+            });
+            suggestBox.style.display = 'block';
+          })
+          .catch(function(){ suggestBox.style.display = 'none'; });
+      }, 400);
+    });
+    document.addEventListener('click', function(e){
+      if(e.target !== addressInput){
+        suggestBox.style.display = 'none';
+      }
+    });
+  }
+</script>
+<script>
+  emailjs.init({ publicKey: "NhV6LRIIutkZywMO6" });
+
+  var contactForm = document.getElementById('contactForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var formStatus = document.getElementById('formStatus');
+
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+
+      emailjs.sendForm('service_lpcqpec', 'template_x0th5db', contactForm)
+        .then(function(){
+          formStatus.textContent = "Merci ! Votre demande a bien été envoyée, vous allez recevoir un email de confirmation.";
+          formStatus.style.color = '#2C7A3F';
+          contactForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Envoyer la demande';
+        })
+        .catch(function(){
+          formStatus.textContent = "Une erreur est survenue. Vous pouvez réessayer ou nous contacter directement par téléphone.";
+          formStatus.style.color = '#B23A2E';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Envoyer la demande';
+        });
+    });
+  }
+</script>
+</body>
+</html>
